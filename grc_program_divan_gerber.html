@@ -1,0 +1,1588 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #0C1B33;
+  --navy-mid: #1A2F50;
+  --navy-light: #2A4570;
+  --gold: #C4933F;
+  --gold-light: #E8C47A;
+  --gold-pale: #FAF3E0;
+  --slate: #4A5568;
+  --slate-light: #718096;
+  --cream: #FDFBF7;
+  --white: #FFFFFF;
+  --border: rgba(12,27,51,0.12);
+  --border-gold: rgba(196,147,63,0.3);
+  --success: #2D6A4F;
+  --success-bg: #D8F3DC;
+  --warning: #7B4F12;
+  --warning-bg: #FFF3CD;
+  --danger: #6B1F1F;
+  --danger-bg: #F8D7DA;
+  --info: #1A3C5E;
+  --info-bg: #D1ECF1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: 'Syne', sans-serif; background: var(--cream); color: var(--navy); }
+
+.program-shell { width: 100%; }
+
+.top-bar {
+  background: var(--navy);
+  color: var(--white);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.top-bar .firm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-bar .monogram {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.top-bar .firm-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.top-bar .program-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.top-bar .meta-right {
+  text-align: right;
+}
+
+.top-bar .head-name {
+  font-size: 12px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+}
+
+.top-bar .head-title {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-tabs {
+  background: var(--navy-mid);
+  display: flex;
+  gap: 0;
+  padding: 0 2rem;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-tab:hover { color: rgba(255,255,255,0.85); }
+
+.nav-tab.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+.page { display: none; padding: 2rem; }
+.page.active { display: block; }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: var(--slate-light);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.badge-navy { background: var(--navy); color: var(--gold-light); }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-gold { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border-gold); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+
+.kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-light);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.kpi-delta {
+  font-size: 11px;
+  color: var(--slate-light);
+  margin-top: 4px;
+}
+
+.kpi-delta.up { color: var(--success); }
+.kpi-delta.down { color: var(--danger); }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+
+.risk-matrix-wrap {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.risk-matrix {
+  display: grid;
+  grid-template-columns: 28px repeat(5, 52px);
+  grid-template-rows: repeat(5, 44px) 28px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.rm-cell {
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  position: relative;
+}
+
+.rm-cell:hover { opacity: 0.85; }
+
+.rm-label-y {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--slate-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rm-label-x {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--slate-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rm-low { background: #D8F3DC; color: #2D6A4F; }
+.rm-med { background: #FFF3CD; color: #7B4F12; }
+.rm-high { background: #FFE0B2; color: #7B3F00; }
+.rm-crit { background: #F8D7DA; color: #6B1F1F; }
+.rm-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.risk-legend { flex: 1; }
+
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.risk-item:last-child { border-bottom: none; }
+
+.risk-num {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.risk-desc { flex: 1; }
+.risk-name { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.risk-meta { font-size: 10px; color: var(--slate-light); }
+
+.compliance-table { width: 100%; border-collapse: collapse; }
+.compliance-table th {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-light);
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+
+.compliance-table td {
+  font-size: 12px;
+  color: var(--navy);
+  padding: 10px 10px;
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: middle;
+}
+
+.compliance-table tr:last-child td { border-bottom: none; }
+.compliance-table tr:hover td { background: rgba(12,27,51,0.02); }
+
+.progress-bar-wrap { width: 100%; background: var(--border); border-radius: 4px; height: 6px; overflow: hidden; }
+.progress-bar { height: 6px; border-radius: 4px; }
+.pb-green { background: var(--success); }
+.pb-amber { background: #E8A838; }
+.pb-red { background: #C0392B; }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pill {
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 0.5px solid;
+}
+.pill-navy { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+.pill-outline { background: transparent; color: var(--slate); border-color: var(--border); }
+
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border-gold);
+}
+
+.tl-item { position: relative; margin-bottom: 1.25rem; }
+
+.tl-dot {
+  position: absolute;
+  left: -24px; top: 3px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tl-dot.filled { background: var(--gold); }
+
+.tl-quarter {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.tl-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.tl-body {
+  font-size: 11px;
+  color: var(--slate-light);
+  line-height: 1.5;
+}
+
+.org-chart { text-align: center; }
+
+.org-node {
+  display: inline-block;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+  min-width: 130px;
+}
+
+.org-node.top {
+  background: var(--navy);
+  color: var(--gold-light);
+  border-color: var(--navy);
+}
+
+.org-node.mid {
+  background: var(--navy-light);
+  color: var(--white);
+  border-color: var(--navy-light);
+}
+
+.org-level {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  margin-bottom: 0;
+}
+
+.org-connector {
+  text-align: center;
+  padding: 6px 0;
+  color: var(--border-gold);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.connector-row {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 0;
+}
+
+.connector-line {
+  width: 1px;
+  height: 16px;
+  background: var(--border-gold);
+}
+
+.h-connector {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 0;
+}
+
+.h-line {
+  height: 1px;
+  background: var(--border-gold);
+  flex: 1;
+  margin-top: 0px;
+}
+
+.v-lines-row {
+  display: flex;
+  justify-content: space-around;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 65px;
+}
+
+.v-line-item {
+  width: 1px;
+  height: 14px;
+  background: var(--border-gold);
+}
+
+.gframe-item {
+  border-left: 3px solid var(--gold);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: var(--white);
+  border-radius: 0 8px 8px 0;
+}
+
+.gframe-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.gframe-body { font-size: 11px; color: var(--slate-light); line-height: 1.5; }
+
+.team-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.team-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 14px;
+  margin-bottom: 8px;
+  border: 2px solid var(--border-gold);
+}
+
+.team-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+.team-role { font-size: 10px; color: var(--gold); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.team-detail { font-size: 11px; color: var(--slate-light); line-height: 1.5; }
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.stat-row:last-child { border-bottom: none; }
+.stat-icon { width: 28px; height: 28px; border-radius: 6px; background: var(--gold-pale); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.stat-label { font-size: 12px; color: var(--slate); flex: 1; }
+.stat-val { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: var(--navy); }
+
+.doc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid var(--border);
+  cursor: pointer;
+}
+
+.doc-row:last-child { border-bottom: none; }
+.doc-row:hover .doc-title { color: var(--gold); }
+
+.doc-icon {
+  width: 32px; height: 38px;
+  background: var(--navy);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.doc-title { font-size: 12px; font-weight: 600; color: var(--navy); transition: color 0.15s; }
+.doc-meta { font-size: 10px; color: var(--slate-light); margin-top: 2px; }
+.doc-status { margin-left: auto; flex-shrink: 0; }
+
+.reg-bar {
+  margin-bottom: 12px;
+}
+
+.reg-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 11px;
+}
+
+.reg-bar-name { font-weight: 600; color: var(--navy); }
+.reg-bar-pct { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--slate-light); }
+
+.heat-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+}
+
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+.h0 { background: var(--cream); border: 0.5px solid var(--border); }
+.h1 { background: #D8F3DC; }
+.h2 { background: #A8D5B0; }
+.h3 { background: #52B069; }
+.h4 { background: #1A7430; }
+.hw { background: #F8D7DA; }
+
+.month-labels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.month-label {
+  font-size: 8px;
+  text-align: center;
+  color: var(--slate-light);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+.audit-finding {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--border);
+  align-items: flex-start;
+}
+
+.af-severity {
+  width: 6px;
+  border-radius: 3px;
+  align-self: stretch;
+  flex-shrink: 0;
+  min-height: 40px;
+}
+
+.af-high { background: var(--danger); }
+.af-med { background: #E8A838; }
+.af-low { background: var(--success); }
+
+.af-body { flex: 1; }
+.af-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.af-desc { font-size: 11px; color: var(--slate-light); line-height: 1.5; }
+.af-meta { margin-top: 5px; display: flex; gap: 8px; align-items: center; }
+
+.chart-container { position: relative; width: 100%; }
+
+.strat-pillar {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border-top: 3px solid var(--gold);
+}
+
+.sp-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  color: var(--border-gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.sp-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.sp-body { font-size: 11px; color: var(--slate-light); line-height: 1.6; }
+.sp-kpis { margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border); }
+.sp-kpi { font-size: 10px; color: var(--slate-light); padding: 2px 0; }
+.sp-kpi strong { color: var(--navy); font-weight: 600; }
+
+</style>
+
+<h2 class="sr-only">GRC Program Design — Divan Gerber, Head of GRC</h2>
+
+<div class="program-shell">
+
+<div class="top-bar">
+  <div class="firm-brand">
+    <div class="monogram">DG</div>
+    <div>
+      <div class="firm-name">GRC Program Design</div>
+      <div class="program-label">Enterprise Governance · Risk · Compliance Framework</div>
+    </div>
+  </div>
+  <div class="meta-right">
+    <div class="head-name">Divan Gerber</div>
+    <div class="head-title">Head of Governance, Risk &amp; Compliance</div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showPage('overview')">Overview</div>
+  <div class="nav-tab" onclick="showPage('governance')">Governance</div>
+  <div class="nav-tab" onclick="showPage('risk')">Risk Management</div>
+  <div class="nav-tab" onclick="showPage('compliance')">Compliance</div>
+  <div class="nav-tab" onclick="showPage('team')">Team &amp; People</div>
+  <div class="nav-tab" onclick="showPage('strategy')">Strategic Plan</div>
+  <div class="nav-tab" onclick="showPage('artifacts')">Artifacts</div>
+</div>
+
+<!-- ========== OVERVIEW PAGE ========== -->
+<div id="page-overview" class="page active">
+  <div class="page-header">
+    <div>
+      <div class="page-title">GRC Program Dashboard</div>
+      <div class="page-subtitle">Consolidated view — FY 2025 · As at Q2 · South African Regulatory Environment</div>
+    </div>
+    <span class="badge badge-gold">Program Active</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Overall Compliance Score</div>
+      <div class="kpi-value">94<span style="font-size:14px;color:var(--slate-light)">%</span></div>
+      <div class="kpi-delta up">↑ 3pp vs Q1</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Open Risk Items</div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-delta down">↓ 4 since last review</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Critical Risks</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-delta">Requires Board attention</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Regulatory Submissions</div>
+      <div class="kpi-value">12</div>
+      <div class="kpi-delta up">On time: 100%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Policies Current</div>
+      <div class="kpi-value">47</div>
+      <div class="kpi-delta">3 due for renewal</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Training Completion</div>
+      <div class="kpi-value">88<span style="font-size:14px;color:var(--slate-light)">%</span></div>
+      <div class="kpi-delta up">↑ 12pp vs prior year</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Regulatory Landscape — Key Obligations</span>
+        <span class="badge badge-navy">6 Frameworks</span>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-bar-header"><span class="reg-bar-name">CISCA — Collective Investment Schemes Act</span><span class="reg-bar-pct">97%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar pb-green" style="width:97%"></div></div>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-bar-header"><span class="reg-bar-name">FICA — Financial Intelligence Centre Act</span><span class="reg-bar-pct">91%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar pb-green" style="width:91%"></div></div>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-bar-header"><span class="reg-bar-name">Pension Funds Act</span><span class="reg-bar-pct">95%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar pb-green" style="width:95%"></div></div>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-bar-header"><span class="reg-bar-name">Regulation 28 (Prudential Investments)</span><span class="reg-bar-pct">89%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar pb-amber" style="width:89%"></div></div>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-bar-header"><span class="reg-bar-name">SARB Reporting Requirements</span><span class="reg-bar-pct">100%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar pb-green" style="width:100%"></div></div>
+      </div>
+      <div class="reg-bar">
+        <div class="reg-bar-header"><span class="reg-bar-name">POPIA — Protection of Personal Information</span><span class="reg-bar-pct">78%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar pb-amber" style="width:78%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Risk Heatmap — Top 9 Risks</span>
+        <span class="badge badge-danger">3 Critical</span>
+      </div>
+      <div style="margin-bottom: 8px;">
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="font-size:9px;color:var(--slate-light);padding:4px 6px;text-align:left;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);">Risk</th>
+              <th style="font-size:9px;color:var(--slate-light);padding:4px 6px;text-align:center;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);">Impact</th>
+              <th style="font-size:9px;color:var(--slate-light);padding:4px 6px;text-align:center;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);">Likelihood</th>
+              <th style="font-size:9px;color:var(--slate-light);padding:4px 6px;text-align:center;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid var(--border);">Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Regulatory Non-Compliance</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">5</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">3</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-danger">Critical</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Cyber / Data Breach</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">5</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">4</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-danger">Critical</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Third-Party / Outsourcing</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">4</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">4</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-danger">Critical</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">AML / FICA Deficiency</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">5</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">2</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-warning">High</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Key Person Dependency</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">4</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">2</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-warning">High</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Pension Fund Mis-filing</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">3</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">2</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-info">Medium</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Operational Process Failure</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">3</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">3</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-info">Medium</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;border-bottom:0.5px solid var(--border);">Staff Conduct / Ethics</td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">3</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span style="font-family:'DM Mono',monospace;font-size:11px;">2</span></td><td style="text-align:center;padding:7px 6px;border-bottom:0.5px solid var(--border);"><span class="badge badge-success">Low</span></td></tr>
+            <tr><td style="font-size:11px;padding:7px 6px;">Market / Investment Risk</td><td style="text-align:center;padding:7px 6px;"><span style="font-family:'DM Mono',monospace;font-size:11px;">2</span></td><td style="text-align:center;padding:7px 6px;"><span style="font-family:'DM Mono',monospace;font-size:11px;">3</span></td><td style="text-align:center;padding:7px 6px;"><span class="badge badge-success">Low</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Compliance Activity Calendar — FY 2025</span>
+      <div style="display:flex;gap:8px;align-items:center;font-size:10px;color:var(--slate-light);">
+        <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#1A7430;"></span> Filed</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#F8D7DA;"></span> Overdue</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--cream);border:0.5px solid var(--border);"></span> No activity</span>
+      </div>
+    </div>
+    <div class="month-labels">
+      <div class="month-label">Jan</div><div class="month-label">Feb</div><div class="month-label">Mar</div><div class="month-label">Apr</div><div class="month-label">May</div><div class="month-label">Jun</div><div class="month-label">Jul</div><div class="month-label">Aug</div><div class="month-label">Sep</div><div class="month-label">Oct</div><div class="month-label">Nov</div><div class="month-label">Dec</div>
+    </div>
+    <div style="margin-bottom:6px;font-size:10px;color:var(--slate-light);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">CISCA</div>
+    <div class="heat-grid" style="margin-bottom:10px;">
+      <div class="heat-cell h3"></div><div class="heat-cell h0"></div><div class="heat-cell h4"></div><div class="heat-cell h2"></div><div class="heat-cell h0"></div><div class="heat-cell h3"></div><div class="heat-cell h0"></div><div class="heat-cell h2"></div><div class="heat-cell h4"></div><div class="heat-cell h0"></div><div class="heat-cell h0"></div><div class="heat-cell h3"></div>
+    </div>
+    <div style="margin-bottom:6px;font-size:10px;color:var(--slate-light);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">FICA / AML</div>
+    <div class="heat-grid" style="margin-bottom:10px;">
+      <div class="heat-cell h2"></div><div class="heat-cell h3"></div><div class="heat-cell h0"></div><div class="heat-cell h4"></div><div class="heat-cell h2"></div><div class="heat-cell h0"></div><div class="heat-cell h3"></div><div class="heat-cell h0"></div><div class="heat-cell h2"></div><div class="heat-cell h4"></div><div class="heat-cell h0"></div><div class="heat-cell h2"></div>
+    </div>
+    <div style="margin-bottom:6px;font-size:10px;color:var(--slate-light);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Pension Funds / Reg 28</div>
+    <div class="heat-grid" style="margin-bottom:10px;">
+      <div class="heat-cell h4"></div><div class="heat-cell h0"></div><div class="heat-cell h2"></div><div class="heat-cell h0"></div><div class="heat-cell h3"></div><div class="heat-cell h4"></div><div class="heat-cell h0"></div><div class="heat-cell h2"></div><div class="heat-cell h0"></div><div class="heat-cell h3"></div><div class="heat-cell h4"></div><div class="heat-cell h0"></div>
+    </div>
+    <div style="margin-bottom:6px;font-size:10px;color:var(--slate-light);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">SARB</div>
+    <div class="heat-grid">
+      <div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div><div class="heat-cell h3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== GOVERNANCE PAGE ========== -->
+<div id="page-governance" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Governance Framework</div>
+      <div class="page-subtitle">Group Governance Design — Three Lines of Defence Model · Board &amp; Committee Structure</div>
+    </div>
+    <span class="badge badge-success">Framework Active</span>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div class="card-header">
+      <span class="card-title">Three Lines of Defence</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="background:var(--navy);border-radius:8px;padding:1rem;color:var(--white);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;">First Line</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Business &amp; Operations</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.5;">Risk ownership at source. Department Heads own and manage day-to-day risks within their functions. Operate within approved risk appetite and policy limits.</div>
+        <div style="margin-top:10px;" class="pill-row">
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Investments</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Finance</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Operations</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Distribution</span>
+        </div>
+      </div>
+      <div style="background:var(--navy-light);border-radius:8px;padding:1rem;color:var(--white);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;">Second Line</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">GRC Function — Divan Gerber</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.5;">Independent oversight, frameworks, policies, monitoring, and reporting. Sets standards, challenges First Line, and reports to Board on risk &amp; compliance matters.</div>
+        <div style="margin-top:10px;" class="pill-row">
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Governance</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Risk</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Compliance</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(196,147,63,0.2);color:var(--gold-light);border:0.5px solid var(--border-gold);">Legal</span>
+        </div>
+      </div>
+      <div style="background:#2D4A3E;border-radius:8px;padding:1rem;color:var(--white);">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#A8D5B0;margin-bottom:6px;">Third Line</div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Internal &amp; External Audit</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);line-height:1.5;">Independent assurance to the Audit Committee and Board. Provides objective evaluation of governance, risk management, and compliance effectiveness.</div>
+        <div style="margin-top:10px;" class="pill-row">
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(168,213,176,0.2);color:#A8D5B0;border:0.5px solid rgba(168,213,176,0.3);">Internal Audit</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(168,213,176,0.2);color:#A8D5B0;border:0.5px solid rgba(168,213,176,0.3);">External Audit</span>
+          <span style="padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;background:rgba(168,213,176,0.2);color:#A8D5B0;border:0.5px solid rgba(168,213,176,0.3);">Regulators</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Board &amp; Committee Structure</span>
+      </div>
+      <div class="org-chart">
+        <div class="org-level"><div class="org-node top">Board of Directors</div></div>
+        <div class="connector-row"><div class="connector-line"></div></div>
+        <div class="org-level"><div class="org-node top">Audit &amp; Risk Committee</div></div>
+        <div class="connector-row"><div class="connector-line"></div></div>
+        <div style="display:flex;justify-content:center;align-items:flex-start;position:relative;">
+          <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:340px;height:1px;background:var(--border-gold);"></div>
+        </div>
+        <div style="height:14px;position:relative;">
+          <div style="position:absolute;left:50%;transform:translateX(-152px);width:1px;height:14px;background:var(--border-gold);"></div>
+          <div style="position:absolute;left:50%;transform:translateX(-1px);width:1px;height:14px;background:var(--border-gold);"></div>
+          <div style="position:absolute;left:50%;transform:translateX(150px);width:1px;height:14px;background:var(--border-gold);"></div>
+        </div>
+        <div class="org-level">
+          <div class="org-node mid" style="min-width:110px;font-size:10px;padding:8px 10px;">Investment Committee</div>
+          <div class="org-node mid" style="min-width:110px;font-size:10px;padding:8px 10px;">GRC Committee</div>
+          <div class="org-node mid" style="min-width:110px;font-size:10px;padding:8px 10px;">Remuneration Committee</div>
+        </div>
+        <div style="height:14px;position:relative;">
+          <div style="position:absolute;left:50%;transform:translateX(-1px);width:1px;height:14px;background:var(--border-gold);"></div>
+        </div>
+        <div class="org-level">
+          <div class="org-node" style="min-width:150px;font-size:11px;">Head of GRC<br><span style="font-size:10px;color:var(--gold);font-weight:600;">Divan Gerber</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Governance Framework Components</span>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Group Governance Policy</div>
+        <div class="gframe-body">Overarching policy establishing governance principles, accountability structures, and delegated authority matrices across the Group.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Board Charter &amp; Terms of Reference</div>
+        <div class="gframe-body">Defines Board responsibilities, composition, conflicts of interest management, and committee mandates in accordance with King IV.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Delegation of Authority Framework</div>
+        <div class="gframe-body">Tiered approval levels for financial, operational, and regulatory decisions. Reviewed annually by Divan Gerber and approved by Board.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Ethics &amp; Conduct Policy</div>
+        <div class="gframe-body">Whistle-blower mechanisms, conflict of interest declarations, gift registers, and fit &amp; proper assessments for all key individuals.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Policy Management Lifecycle</div>
+        <div class="gframe-body">Annual review cycle: draft → legal review → GRC sign-off → ExCo approval → Board endorsement → distribution → training attestation.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Governance Reporting Calendar — Board &amp; Regulatory</span>
+    </div>
+    <table class="compliance-table">
+      <thead>
+        <tr>
+          <th>Report / Submission</th>
+          <th>Recipient</th>
+          <th>Frequency</th>
+          <th>Owner</th>
+          <th>Next Due</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>GRC Board Report</td><td>Board / ARC</td><td>Quarterly</td><td>Divan Gerber</td><td>Jul 2025</td><td><span class="badge badge-info">In Progress</span></td></tr>
+        <tr><td>Risk Register Summary</td><td>ARC</td><td>Quarterly</td><td>Risk Manager</td><td>Jul 2025</td><td><span class="badge badge-info">In Progress</span></td></tr>
+        <tr><td>Reg 28 Report</td><td>FSCA / Board</td><td>Quarterly</td><td>Compliance Officer</td><td>Jul 2025</td><td><span class="badge badge-success">On Track</span></td></tr>
+        <tr><td>SARB Prudential Return</td><td>SARB</td><td>Monthly</td><td>Finance / GRC</td><td>Jul 2025</td><td><span class="badge badge-success">On Track</span></td></tr>
+        <tr><td>FICA Compliance Report</td><td>FIC / Board</td><td>Annual</td><td>MLCO</td><td>Mar 2026</td><td><span class="badge badge-success">On Track</span></td></tr>
+        <tr><td>Annual Compliance Report</td><td>FSCA</td><td>Annual</td><td>Divan Gerber</td><td>Mar 2026</td><td><span class="badge badge-success">On Track</span></td></tr>
+        <tr><td>Pension Fund Actuary Report</td><td>Pension Board</td><td>Annual</td><td>Actuarial / GRC</td><td>Jun 2026</td><td><span class="badge badge-gold">Planned</span></td></tr>
+        <tr><td>King IV Governance Report</td><td>Board</td><td>Annual</td><td>Divan Gerber</td><td>Feb 2026</td><td><span class="badge badge-gold">Planned</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== RISK PAGE ========== -->
+<div id="page-risk" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Risk Management Framework</div>
+      <div class="page-subtitle">Group Risk Register · Appetite Statements · Board &amp; Regulator Reporting</div>
+    </div>
+    <span class="badge badge-warning">3 Critical Items</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Risk Items</div>
+      <div class="kpi-value">42</div>
+      <div class="kpi-delta">Across all categories</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Critical / High</div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-delta down">Board escalation required</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Mitigating Actions Open</div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-delta">Due within 60 days</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Risk Appetite Breaches</div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-delta down">Under active management</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Risk Register — Group Level (Top 12 Risks)</span>
+      <span class="badge badge-navy">ISO 31000 Aligned</span>
+    </div>
+    <table class="compliance-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Risk Description</th>
+          <th>Category</th>
+          <th>Inherent Rating</th>
+          <th>Controls</th>
+          <th>Residual Rating</th>
+          <th>Owner</th>
+          <th>Action Due</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-001</td><td>Regulatory non-compliance with CISCA</td><td><span class="badge badge-info" style="font-size:9px;">Compliance</span></td><td><span class="badge badge-danger">Critical</span></td><td>Monitoring, Reporting</td><td><span class="badge badge-warning">High</span></td><td>Divan Gerber</td><td>Aug 2025</td><td><span class="badge badge-warning">Active</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-002</td><td>Cyber breach / data loss incident</td><td><span class="badge badge-danger" style="font-size:9px;">Technology</span></td><td><span class="badge badge-danger">Critical</span></td><td>Controls, Insurance</td><td><span class="badge badge-danger">Critical</span></td><td>IT / GRC</td><td>Jul 2025</td><td><span class="badge badge-danger">Escalated</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-003</td><td>Third-party / outsourcing failure</td><td><span class="badge badge-info" style="font-size:9px;">Operational</span></td><td><span class="badge badge-danger">Critical</span></td><td>Due Diligence, SLAs</td><td><span class="badge badge-danger">Critical</span></td><td>Operations</td><td>Sep 2025</td><td><span class="badge badge-danger">Escalated</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-004</td><td>FICA / AML programme deficiency</td><td><span class="badge badge-info" style="font-size:9px;">Compliance</span></td><td><span class="badge badge-warning">High</span></td><td>AML Monitoring, Training</td><td><span class="badge badge-info">Medium</span></td><td>MLCO</td><td>Aug 2025</td><td><span class="badge badge-warning">Active</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-005</td><td>Key person dependency — GRC team</td><td><span class="badge badge-info" style="font-size:9px;">People</span></td><td><span class="badge badge-warning">High</span></td><td>Succession Planning</td><td><span class="badge badge-info">Medium</span></td><td>HR / GRC</td><td>Dec 2025</td><td><span class="badge badge-warning">Active</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-006</td><td>Pension Fund mis-filing (Reg 28)</td><td><span class="badge badge-info" style="font-size:9px;">Compliance</span></td><td><span class="badge badge-warning">High</span></td><td>Checklists, Dual Sign-off</td><td><span class="badge badge-info">Medium</span></td><td>Compliance Officer</td><td>Oct 2025</td><td><span class="badge badge-success">Controlled</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-007</td><td>Inadequate operational process controls</td><td><span class="badge badge-info" style="font-size:9px;">Operational</span></td><td><span class="badge badge-info">Medium</span></td><td>Process Mapping, IA</td><td><span class="badge badge-info">Medium</span></td><td>COO</td><td>Nov 2025</td><td><span class="badge badge-warning">Active</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-008</td><td>Staff conduct / ethics breach</td><td><span class="badge badge-info" style="font-size:9px;">People</span></td><td><span class="badge badge-info">Medium</span></td><td>Ethics Policy, Hotline</td><td><span class="badge badge-success">Low</span></td><td>HR / GRC</td><td>Ongoing</td><td><span class="badge badge-success">Controlled</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-009</td><td>Model risk — investment decisions</td><td><span class="badge badge-info" style="font-size:9px;">Financial</span></td><td><span class="badge badge-info">Medium</span></td><td>Model Validation</td><td><span class="badge badge-success">Low</span></td><td>Investment Mgr</td><td>Dec 2025</td><td><span class="badge badge-success">Controlled</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-010</td><td>POPIA data subject rights failure</td><td><span class="badge badge-info" style="font-size:9px;">Privacy</span></td><td><span class="badge badge-warning">High</span></td><td>Data Mapping, Privacy Notices</td><td><span class="badge badge-info">Medium</span></td><td>Privacy Officer</td><td>Oct 2025</td><td><span class="badge badge-warning">Active</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-011</td><td>Concentration risk in fund portfolios</td><td><span class="badge badge-info" style="font-size:9px;">Investment</span></td><td><span class="badge badge-info">Medium</span></td><td>Investment Limits, Reg 28</td><td><span class="badge badge-success">Low</span></td><td>CIO</td><td>Quarterly</td><td><span class="badge badge-success">Controlled</span></td></tr>
+        <tr><td style="font-family:'DM Mono',monospace;font-size:10px;">R-012</td><td>Succession / business continuity gap</td><td><span class="badge badge-info" style="font-size:9px;">Strategic</span></td><td><span class="badge badge-info">Medium</span></td><td>BCP / DRP Testing</td><td><span class="badge badge-success">Low</span></td><td>COO / GRC</td><td>Dec 2025</td><td><span class="badge badge-success">Controlled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Risk Appetite Statement — Key Thresholds</span>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Compliance &amp; Regulatory Risk</div>
+        <div class="gframe-body">Zero tolerance for material regulatory breaches. Any FSCA or SARB notice triggers immediate Board escalation by Divan Gerber within 24 hours.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Financial / Operational Loss</div>
+        <div class="gframe-body">Maximum tolerated single-event loss: R5M. Aggregate annual operational loss limit: R15M. Exceeding 75% triggers risk review meeting.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Reputational Risk</div>
+        <div class="gframe-body">Zero tolerance for events causing material reputational harm. Media incidents require GRC involvement within 2 hours.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">People &amp; Conduct Risk</div>
+        <div class="gframe-body">All fit &amp; proper requirements met for key individuals. Conduct incidents: immediate HR and GRC investigation within 3 business days.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Risk Treatment Plans — Open Actions</span>
+      </div>
+      <div class="audit-finding">
+        <div class="af-severity af-high"></div>
+        <div class="af-body">
+          <div class="af-title">Cyber Incident Response Plan — Refresh</div>
+          <div class="af-desc">Current IRP is 18 months old. IT and GRC to complete updated plan including ransomware scenarios and POPIA notification procedures.</div>
+          <div class="af-meta"><span class="badge badge-danger">Critical</span><span style="font-size:10px;color:var(--slate-light);">Due: Jul 2025 · IT / GRC</span></div>
+        </div>
+      </div>
+      <div class="audit-finding">
+        <div class="af-severity af-high"></div>
+        <div class="af-body">
+          <div class="af-title">Third-Party Due Diligence — Enhanced</div>
+          <div class="af-desc">Implement enhanced onboarding questionnaires and annual re-assessments for all critical service providers.</div>
+          <div class="af-meta"><span class="badge badge-danger">Critical</span><span style="font-size:10px;color:var(--slate-light);">Due: Sep 2025 · Operations / GRC</span></div>
+        </div>
+      </div>
+      <div class="audit-finding">
+        <div class="af-severity af-med"></div>
+        <div class="af-body">
+          <div class="af-title">POPIA Data Mapping — Completion</div>
+          <div class="af-desc">Complete data inventory for all business units and implement retention schedules. Privacy notices to be updated.</div>
+          <div class="af-meta"><span class="badge badge-warning">High</span><span style="font-size:10px;color:var(--slate-light);">Due: Oct 2025 · Privacy Officer</span></div>
+        </div>
+      </div>
+      <div class="audit-finding">
+        <div class="af-severity af-low"></div>
+        <div class="af-body">
+          <div class="af-title">GRC Succession Plan — Document</div>
+          <div class="af-desc">Formalise key person succession and cross-training programme for all GRC roles to reduce dependency risk.</div>
+          <div class="af-meta"><span class="badge badge-info">Medium</span><span style="font-size:10px;color:var(--slate-light);">Due: Dec 2025 · Divan Gerber / HR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== COMPLIANCE PAGE ========== -->
+<div id="page-compliance" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Compliance Management</div>
+      <div class="page-subtitle">CISCA · FICA · Pension Funds Act · Regulation 28 · SARB · POPIA</div>
+    </div>
+    <span class="badge badge-success">94% Compliant</span>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Regulatory Submissions YTD</div>
+      <div class="kpi-value">12</div>
+      <div class="kpi-delta up">100% on time</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Compliance Breaches YTD</div>
+      <div class="kpi-value">1</div>
+      <div class="kpi-delta">Minor — remediated</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">AML Suspicious Reports (STRs)</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-delta">Filed with FIC</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Training Completion</div>
+      <div class="kpi-value">88%</div>
+      <div class="kpi-delta up">Target 95%</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Regulation 28 — Prudential Compliance</span>
+        <span class="badge badge-success">Filed Q2</span>
+      </div>
+      <div class="stat-row"><div class="stat-icon">R28</div><div class="stat-label">Equity exposure</div><div class="stat-val">68% / 75% limit</div></div>
+      <div class="stat-row"><div class="stat-icon">R28</div><div class="stat-label">Property exposure</div><div class="stat-val">22% / 25% limit</div></div>
+      <div class="stat-row"><div class="stat-icon">R28</div><div class="stat-label">Offshore exposure</div><div class="stat-val">28% / 30% limit</div></div>
+      <div class="stat-row"><div class="stat-icon">R28</div><div class="stat-label">Single issuer limit</div><div class="stat-val">4.2% / 5% limit</div></div>
+      <div class="stat-row"><div class="stat-icon">R28</div><div class="stat-label">Hedge fund limit</div><div class="stat-val">7.8% / 10% limit</div></div>
+      <div style="margin-top:12px;padding:10px;background:var(--success-bg);border-radius:6px;">
+        <div style="font-size:11px;color:var(--success);font-weight:600;">All Regulation 28 limits within approved bands. No breaches in Q1 or Q2 2025. Next quarterly report due: July 2025.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">FICA / AML Programme Status</span>
+        <span class="badge badge-warning">Gap Identified</span>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Customer Due Diligence (CDD)</div>
+        <div class="gframe-body">Standard and Enhanced CDD procedures implemented. EDD triggered for PEPs and high-risk jurisdictions. Backlog: 12 clients — remediation target Aug 2025.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Transaction Monitoring</div>
+        <div class="gframe-body">Automated monitoring system active. 3 STRs filed YTD. Rules review scheduled for Q3 2025 to reduce false-positive rate (currently 34%).</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">AML Training</div>
+        <div class="gframe-body">Annual FICA awareness training: 91% complete. Remaining 9% flagged to HR — completion deadline 31 July 2025.</div>
+      </div>
+      <div class="gframe-item">
+        <div class="gframe-title">Sanctions Screening</div>
+        <div class="gframe-body">Daily screening against OFAC, UN, EU, and local UNSC lists. 0 confirmed matches YTD. 4 false positives resolved through enhanced review.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Pension Funds Act — Trustee &amp; Compliance Obligations</span>
+    </div>
+    <table class="compliance-table">
+      <thead>
+        <tr>
+          <th>Obligation</th>
+          <th>Act Reference</th>
+          <th>Frequency</th>
+          <th>Last Completed</th>
+          <th>Compliance Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Annual financial statements filed with FSCA</td><td>S15(1)</td><td>Annual</td><td>Mar 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-green" style="width:100%"></div></div></td><td><span class="badge badge-success">Compliant</span></td></tr>
+        <tr><td>Actuary valuation report</td><td>S16</td><td>Annual</td><td>Jun 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-green" style="width:100%"></div></div></td><td><span class="badge badge-success">Compliant</span></td></tr>
+        <tr><td>Trustee board meetings held</td><td>Rules</td><td>Quarterly</td><td>Jun 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-green" style="width:95%"></div></div></td><td><span class="badge badge-success">Compliant</span></td></tr>
+        <tr><td>Member benefit statements</td><td>S13A</td><td>Annual</td><td>Mar 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-amber" style="width:88%"></div></div></td><td><span class="badge badge-warning">Minor Gap</span></td></tr>
+        <tr><td>Investment policy statement — Reg 28 aligned</td><td>S36(1)</td><td>Annual review</td><td>Jan 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-green" style="width:100%"></div></div></td><td><span class="badge badge-success">Compliant</span></td></tr>
+        <tr><td>FSCA Section 37 notices — member</td><td>S37</td><td>As required</td><td>N/A 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-green" style="width:100%"></div></div></td><td><span class="badge badge-success">N/A</span></td></tr>
+        <tr><td>Unclaimed benefit report to FSCA</td><td>S37C</td><td>Annual</td><td>Mar 2025</td><td><div class="progress-bar-wrap" style="width:100px;"><div class="progress-bar pb-green" style="width:100%"></div></div></td><td><span class="badge badge-success">Compliant</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== TEAM PAGE ========== -->
+<div id="page-team" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">GRC Team Structure</div>
+      <div class="page-subtitle">Fit &amp; Proper Requirements · Development Plans · Reporting Lines</div>
+    </div>
+    <span class="badge badge-success">7 of 8 Roles Filled</span>
+  </div>
+
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div class="card-header">
+      <span class="card-title">GRC Organisational Structure</span>
+    </div>
+    <div class="org-chart">
+      <div class="org-level"><div class="org-node top" style="min-width:200px;">Head of GRC — Divan Gerber<br><span style="font-size:9px;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase;">Reports to: CEO / Audit &amp; Risk Committee</span></div></div>
+      <div style="height:14px;position:relative;"><div style="position:absolute;left:50%;transform:translateX(-1px);width:1px;height:14px;background:var(--border-gold);"></div></div>
+      <div style="display:flex;justify-content:center;"><div style="width:500px;height:1px;background:var(--border-gold);"></div></div>
+      <div style="display:flex;justify-content:space-around;max-width:500px;margin:0 auto;">
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+      </div>
+      <div class="org-level">
+        <div class="org-node mid" style="min-width:115px;font-size:10px;padding:8px 10px;">Risk Manager</div>
+        <div class="org-node mid" style="min-width:115px;font-size:10px;padding:8px 10px;">Compliance Officer</div>
+        <div class="org-node mid" style="min-width:115px;font-size:10px;padding:8px 10px;">MLCO / AML Officer</div>
+        <div class="org-node mid" style="min-width:115px;font-size:10px;padding:8px 10px;">Governance Analyst</div>
+      </div>
+      <div style="display:flex;justify-content:space-around;max-width:500px;margin:0 auto;">
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+        <div style="width:1px;height:14px;background:var(--border-gold);"></div>
+        <div style="width:0px;height:14px;background:transparent;"></div>
+      </div>
+      <div class="org-level">
+        <div class="org-node" style="min-width:115px;font-size:10px;padding:6px 8px;color:var(--slate);">Risk Analyst (x2)</div>
+        <div class="org-node" style="min-width:115px;font-size:10px;padding:6px 8px;color:var(--slate);">Compliance Analyst</div>
+        <div class="org-node" style="min-width:115px;font-size:10px;padding:6px 8px;background:var(--warning-bg);color:var(--warning);border-color:var(--warning);">Vacancy — AML Analyst</div>
+        <div style="width:115px;margin:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.25rem;">
+    <div class="team-card">
+      <div class="team-avatar">DG</div>
+      <div class="team-name">Divan Gerber</div>
+      <div class="team-role">Head of GRC</div>
+      <div class="team-detail">LLB · PGDip Compliance · 15+ years. FSCA-approved Key Individual. Oversees all GRC pillars, Board &amp; Regulator reporting.</div>
+      <div class="pill-row" style="margin-top:8px;">
+        <span class="pill pill-navy">Fit &amp; Proper</span>
+        <span class="pill pill-outline">KI Approved</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:var(--navy-light);">TM</div>
+      <div class="team-name">Thabo Mokoena</div>
+      <div class="team-role">Risk Manager</div>
+      <div class="team-detail">BCom Risk Management · CRM · 9 years. Manages Group Risk Register, risk appetite monitoring and quarterly ARC reporting.</div>
+      <div class="pill-row" style="margin-top:8px;">
+        <span class="pill pill-navy">Fit &amp; Proper</span>
+        <span class="pill pill-outline">CRM</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#2D4A3E;">NP</div>
+      <div class="team-name">Naledi Pieterse</div>
+      <div class="team-role">Compliance Officer</div>
+      <div class="team-detail">BComLaw · Compliance Institute SA · 7 years. Leads CISCA, Pension Funds Act and SARB compliance monitoring and submissions.</div>
+      <div class="pill-row" style="margin-top:8px;">
+        <span class="pill pill-navy">Fit &amp; Proper</span>
+        <span class="pill pill-outline">CISA Member</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#5C3A6E;">KD</div>
+      <div class="team-name">Kagiso Dlamini</div>
+      <div class="team-role">MLCO / AML Officer</div>
+      <div class="team-detail">BCom Finance · ACAMS Certified · 6 years. Money Laundering Control Officer. Manages FICA programme, STR submissions and FIC liaison.</div>
+      <div class="pill-row" style="margin-top:8px;">
+        <span class="pill pill-navy">Fit &amp; Proper</span>
+        <span class="pill pill-outline">ACAMS</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#3A4E3A;">SM</div>
+      <div class="team-name">Sibongile Mthembu</div>
+      <div class="team-role">Governance Analyst</div>
+      <div class="team-detail">BCom Law · 4 years. Maintains policy library, coordinates Board pack preparation, tracks governance action items.</div>
+      <div class="pill-row" style="margin-top:8px;">
+        <span class="pill pill-outline">Policy Mgmt</span>
+        <span class="pill pill-outline">Board Reporting</span>
+      </div>
+    </div>
+    <div class="team-card" style="border-color:var(--warning);border-style:dashed;">
+      <div class="team-avatar" style="background:var(--warning-bg);color:var(--warning);">?</div>
+      <div class="team-name" style="color:var(--warning);">AML Analyst — Vacancy</div>
+      <div class="team-role">Target hire: Q3 2025</div>
+      <div class="team-detail">Role approved. Recruitment underway. Requirements: BCom / LLB, 2+ years AML experience, ACAMS preferred.</div>
+      <div class="pill-row" style="margin-top:8px;">
+        <span class="badge badge-warning">Recruiting</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Fit &amp; Proper Status — All Key Individuals</span>
+      </div>
+      <table class="compliance-table">
+        <thead>
+          <tr><th>Name</th><th>Role</th><th>FSCA KI</th><th>Qualifications</th><th>CPD Hours</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Divan Gerber</td><td>Head of GRC</td><td><span class="badge badge-success">Approved</span></td><td>LLB, PGDip</td><td>32 / 30</td><td><span class="badge badge-success">Compliant</span></td></tr>
+          <tr><td>Naledi Pieterse</td><td>Compliance Officer</td><td><span class="badge badge-success">Approved</span></td><td>BComLaw</td><td>28 / 30</td><td><span class="badge badge-warning">2 hrs short</span></td></tr>
+          <tr><td>Kagiso Dlamini</td><td>MLCO</td><td><span class="badge badge-success">Approved</span></td><td>ACAMS</td><td>30 / 30</td><td><span class="badge badge-success">Compliant</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Team Development Plan — FY 2025</span>
+      </div>
+      <div class="stat-row"><div class="stat-icon" style="font-size:11px;font-weight:700;">Q2</div><div class="stat-label">ACAMS exam — AML Analyst (new hire)</div><div class="stat-val">Planned</div></div>
+      <div class="stat-row"><div class="stat-icon" style="font-size:11px;font-weight:700;">Q3</div><div class="stat-label">Naledi CPD top-up — 2 hours required</div><div class="stat-val">Aug 2025</div></div>
+      <div class="stat-row"><div class="stat-icon" style="font-size:11px;font-weight:700;">Q3</div><div class="stat-label">All-staff: FICA annual refresher</div><div class="stat-val">Jul 2025</div></div>
+      <div class="stat-row"><div class="stat-icon" style="font-size:11px;font-weight:700;">Q3</div><div class="stat-label">Risk Manager: ISO 31000 recertification</div><div class="stat-val">Sep 2025</div></div>
+      <div class="stat-row"><div class="stat-icon" style="font-size:11px;font-weight:700;">Q4</div><div class="stat-label">GRC team: King IV governance workshop</div><div class="stat-val">Nov 2025</div></div>
+      <div class="stat-row"><div class="stat-icon" style="font-size:11px;font-weight:700;">Q4</div><div class="stat-label">Succession cross-training programme</div><div class="stat-val">Dec 2025</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== STRATEGY PAGE ========== -->
+<div id="page-strategy" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">GRC Strategic Plan — FY 2025–2027</div>
+      <div class="page-subtitle">Compliance Strategy · Risk Strategy · System Enhancements · Regulatory Horizon Scanning</div>
+    </div>
+    <span class="badge badge-gold">3-Year Roadmap</span>
+  </div>
+
+  <div class="three-col">
+    <div class="strat-pillar">
+      <div class="sp-number">01</div>
+      <div class="sp-title">Governance Excellence</div>
+      <div class="sp-body">Embed a mature governance culture aligned to King IV and international best practice. Enhance Board reporting quality and reduce information asymmetry between management and Board.</div>
+      <div class="sp-kpis">
+        <div class="sp-kpi"><strong>KPI:</strong> Board satisfaction score ≥ 4.2/5</div>
+        <div class="sp-kpi"><strong>KPI:</strong> Policy currency rate ≥ 98%</div>
+        <div class="sp-kpi"><strong>KPI:</strong> Zero governance audit findings</div>
+      </div>
+    </div>
+    <div class="strat-pillar">
+      <div class="sp-number">02</div>
+      <div class="sp-title">Risk Intelligence</div>
+      <div class="sp-body">Transition from reactive to predictive risk management through data-driven risk analytics, scenario modelling, and forward-looking risk appetite dashboards for the Board.</div>
+      <div class="sp-kpis">
+        <div class="sp-kpi"><strong>KPI:</strong> Risk register completeness ≥ 95%</div>
+        <div class="sp-kpi"><strong>KPI:</strong> 100% critical risks with treatment plans</div>
+        <div class="sp-kpi"><strong>KPI:</strong> Quarterly stress tests completed</div>
+      </div>
+    </div>
+    <div class="strat-pillar">
+      <div class="sp-number">03</div>
+      <div class="sp-title">Regulatory Leadership</div>
+      <div class="sp-body">Maintain zero material regulatory breaches. Build a proactive regulatory engagement model with FSCA, SARB, and FIC. Position the group as a compliance exemplar in the sector.</div>
+      <div class="sp-kpis">
+        <div class="sp-kpi"><strong>KPI:</strong> 100% on-time regulatory submissions</div>
+        <div class="sp-kpi"><strong>KPI:</strong> Zero material breaches</div>
+        <div class="sp-kpi"><strong>KPI:</strong> FSCA inspection readiness score ≥ 90%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="strat-pillar">
+      <div class="sp-number">04</div>
+      <div class="sp-title">Technology &amp; Systems</div>
+      <div class="sp-body">Implement an integrated GRC platform (e.g., MetricStream or ServiceNow GRC) to automate risk registers, compliance calendars, policy management, and regulatory reporting workflows.</div>
+      <div class="sp-kpis">
+        <div class="sp-kpi"><strong>KPI:</strong> GRC platform live by Q2 2026</div>
+        <div class="sp-kpi"><strong>KPI:</strong> 80% manual processes automated</div>
+        <div class="sp-kpi"><strong>KPI:</strong> Real-time Board dashboard active</div>
+      </div>
+    </div>
+    <div class="strat-pillar">
+      <div class="sp-number">05</div>
+      <div class="sp-title">Culture &amp; Capability</div>
+      <div class="sp-body">Build a compliance-aware culture across all business units. Embed GRC accountabilities in performance contracts of all Department Heads. Develop a GRC Centre of Excellence.</div>
+      <div class="sp-kpis">
+        <div class="sp-kpi"><strong>KPI:</strong> Training completion ≥ 95%</div>
+        <div class="sp-kpi"><strong>KPI:</strong> GRC awareness score ≥ 80% in culture survey</div>
+        <div class="sp-kpi"><strong>KPI:</strong> All key roles succession-covered</div>
+      </div>
+    </div>
+    <div class="strat-pillar">
+      <div class="sp-number">06</div>
+      <div class="sp-title">Regulatory Horizon</div>
+      <div class="sp-body">Maintain a forward-looking regulatory watch process. Monitor FSCA, NT, SARB, FIC, and international developments (FATF, IOSCO). Translate emerging requirements into implementation plans ≥ 12 months ahead.</div>
+      <div class="sp-kpis">
+        <div class="sp-kpi"><strong>KPI:</strong> Monthly regulatory update to ExCo</div>
+        <div class="sp-kpi"><strong>KPI:</strong> 100% of new laws with impact analysis</div>
+        <div class="sp-kpi"><strong>KPI:</strong> Zero surprise regulatory changes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Implementation Roadmap — FY 2025 to FY 2027</span>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-quarter">Q1–Q2 2025 — Foundation</div>
+        <div class="tl-title">GRC Programme Launch &amp; Baseline Assessment</div>
+        <div class="tl-body">Complete GRC maturity assessment. Finalise risk register baseline. Establish reporting cadences. Recruit AML Analyst. Complete POPIA gap analysis. Board GRC Charter approved.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot filled"></div>
+        <div class="tl-quarter">Q3–Q4 2025 — Strengthen</div>
+        <div class="tl-title">Control Enhancement &amp; Team Building</div>
+        <div class="tl-body">Cyber IRP refresh. Enhanced third-party DDQ rollout. POPIA data mapping complete. AML Analyst onboarded and trained. GRC technology RFP issued. Updated risk appetite statement to Board.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-quarter">Q1–Q2 2026 — Automate</div>
+        <div class="tl-title">GRC Platform Implementation</div>
+        <div class="tl-body">GRC platform go-live. Automated compliance calendar. Real-time risk dashboards for Board. Policy management system live. All critical risk controls digitised and monitored continuously.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-quarter">Q3–Q4 2026 — Mature</div>
+        <div class="tl-title">Predictive Risk &amp; Advanced Analytics</div>
+        <div class="tl-body">Predictive risk indicators implemented. Scenario modelling for Board stress tests. GRC Centre of Excellence established. External benchmark review against peer institutions.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-quarter">2027 — Lead</div>
+        <div class="tl-title">GRC Exemplar &amp; Continuous Improvement</div>
+        <div class="tl-body">Achieve top-quartile GRC maturity score. Pursue external GRC programme certification. Share best practices with industry peers. Full predictive compliance management operational.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Regulatory Horizon Scanning — Key Developments</span>
+    </div>
+    <table class="compliance-table">
+      <thead>
+        <tr><th>Regulatory Development</th><th>Source</th><th>Expected Impact</th><th>Timeline</th><th>Preparedness</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FSCA Conduct of Financial Institutions (COFI) Act</td><td>FSCA / NT</td><td><span class="badge badge-danger">High</span></td><td>2026 est.</td><td><div class="progress-bar-wrap" style="width:80px;"><div class="progress-bar pb-amber" style="width:55%"></div></div></td></tr>
+        <tr><td>FATF Mutual Evaluation — SA Response</td><td>FIC / NT</td><td><span class="badge badge-danger">High</span></td><td>Ongoing</td><td><div class="progress-bar-wrap" style="width:80px;"><div class="progress-bar pb-amber" style="width:70%"></div></div></td></tr>
+        <tr><td>Pension Funds Act Amendment (section 37C)</td><td>NT</td><td><span class="badge badge-warning">Medium</span></td><td>2025</td><td><div class="progress-bar-wrap" style="width:80px;"><div class="progress-bar pb-green" style="width:80%"></div></div></td></tr>
+        <tr><td>SARB Prudential Standard updates (Banks Act)</td><td>SARB</td><td><span class="badge badge-warning">Medium</span></td><td>2026</td><td><div class="progress-bar-wrap" style="width:80px;"><div class="progress-bar pb-amber" style="width:60%"></div></div></td></tr>
+        <tr><td>POPIA enforcement escalation (regulator)</td><td>Information Regulator</td><td><span class="badge badge-warning">Medium</span></td><td>2025–2026</td><td><div class="progress-bar-wrap" style="width:80px;"><div class="progress-bar pb-amber" style="width:65%"></div></div></td></tr>
+        <tr><td>Crypto-asset regulation (FSCA registration)</td><td>FSCA</td><td><span class="badge badge-info">Low</span></td><td>2025</td><td><div class="progress-bar-wrap" style="width:80px;"><div class="progress-bar pb-green" style="width:85%"></div></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== ARTIFACTS PAGE ========== -->
+<div id="page-artifacts" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">GRC Program Artifacts &amp; Document Library</div>
+      <div class="page-subtitle">Policies · Frameworks · Templates · Board Packs · Registers</div>
+    </div>
+    <span class="badge badge-navy">47 Documents</span>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Governance Documents</span><span class="badge badge-info">14 docs</span></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">Group Governance Framework</div><div class="doc-meta">Version 3.1 · Approved: Jan 2025 · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">Board Charter</div><div class="doc-meta">Version 2.4 · Approved: Jan 2025 · Owner: Company Secretary</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">Delegation of Authority Matrix</div><div class="doc-meta">Version 5.0 · Approved: Mar 2025 · Owner: CEO / GRC</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">Ethics &amp; Conduct Policy</div><div class="doc-meta">Version 2.1 · Approved: Jan 2025 · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">Conflicts of Interest Policy</div><div class="doc-meta">Version 3.0 · Approved: Feb 2025 · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">ARC Terms of Reference</div><div class="doc-meta">Version 2.0 · Approved: Jan 2025 · Owner: Board</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">GOV</div><div><div class="doc-title">Whistle-blower Policy</div><div class="doc-meta">Version 1.5 · Due review: Dec 2025 · Owner: GRC</div></div><div class="doc-status"><span class="badge badge-warning">Review Due</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Risk Management Documents</span><span class="badge badge-warning">10 docs</span></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Group Risk Management Framework</div><div class="doc-meta">Version 4.0 · Approved: Feb 2025 · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Group Risk Register — Q2 2025</div><div class="doc-meta">42 risks · Updated: Jun 2025 · Owner: Risk Manager</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Risk Appetite Statement</div><div class="doc-meta">Version 2.3 · Approved: Jan 2025 · Owner: Board</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Business Continuity Plan</div><div class="doc-meta">Version 3.1 · Last tested: Apr 2025 · Owner: COO / GRC</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Cyber Incident Response Plan</div><div class="doc-meta">Version 1.8 · Due refresh: Jul 2025 · Owner: IT / GRC</div></div><div class="doc-status"><span class="badge badge-danger">Overdue</span></div></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Third-Party Risk Policy</div><div class="doc-meta">Version 2.0 · Approved: Mar 2025 · Owner: Operations / GRC</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">RISK</div><div><div class="doc-title">Quarterly Risk Report — Q2 Board Pack</div><div class="doc-meta">Jun 2025 · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-info">Draft</span></div></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Compliance Documents</span><span class="badge badge-success">16 docs</span></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">Compliance Management Framework</div><div class="doc-meta">Version 3.2 · Approved: Jan 2025 · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">Regulatory Universe Register</div><div class="doc-meta">32 obligations mapped · Updated: Jun 2025 · Owner: Compliance Officer</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">FICA / AML Programme Manual</div><div class="doc-meta">Version 4.1 · Approved: Feb 2025 · Owner: MLCO</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">Regulation 28 Monitoring Report — Q2</div><div class="doc-meta">Jun 2025 · Owner: Compliance Officer</div></div><div class="doc-status"><span class="badge badge-success">Filed</span></div></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">POPIA Privacy Impact Assessment</div><div class="doc-meta">Version 1.2 · In progress · Owner: Privacy Officer</div></div><div class="doc-status"><span class="badge badge-warning">In Progress</span></div></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">Annual Compliance Report — FY 2024</div><div class="doc-meta">Filed Mar 2025 · FSCA · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Filed</span></div></div>
+      <div class="doc-row"><div class="doc-icon">COMP</div><div><div class="doc-title">SARB Monthly Return — Jun 2025</div><div class="doc-meta">Filed Jun 2025 · Owner: Finance / GRC</div></div><div class="doc-status"><span class="badge badge-success">Filed</span></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Key Templates &amp; Registers</span><span class="badge badge-info">7 items</span></div>
+      <div class="doc-row"><div class="doc-icon">TPL</div><div><div class="doc-title">Board GRC Report Template</div><div class="doc-meta">Quarterly board pack · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-gold">Template</span></div></div>
+      <div class="doc-row"><div class="doc-icon">TPL</div><div><div class="doc-title">Risk Register Template (Excel)</div><div class="doc-meta">ISO 31000 aligned · Owner: Risk Manager</div></div><div class="doc-status"><span class="badge badge-gold">Template</span></div></div>
+      <div class="doc-row"><div class="doc-icon">REG</div><div><div class="doc-title">Gift &amp; Entertainment Register</div><div class="doc-meta">Ongoing · Owner: Governance Analyst</div></div><div class="doc-status"><span class="badge badge-success">Active</span></div></div>
+      <div class="doc-row"><div class="doc-icon">REG</div><div><div class="doc-title">Fit &amp; Proper Register — Key Individuals</div><div class="doc-meta">FSCA requirement · Owner: Divan Gerber</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">REG</div><div><div class="doc-title">Regulatory Submission Tracker</div><div class="doc-meta">All submissions · Owner: Compliance Officer</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+      <div class="doc-row"><div class="doc-icon">TPL</div><div><div class="doc-title">Incident &amp; Breach Reporting Form</div><div class="doc-meta">All lines of defence · Owner: GRC</div></div><div class="doc-status"><span class="badge badge-gold">Template</span></div></div>
+      <div class="doc-row"><div class="doc-icon">REG</div><div><div class="doc-title">Policy Review &amp; Approval Register</div><div class="doc-meta">47 policies tracked · Owner: Governance Analyst</div></div><div class="doc-status"><span class="badge badge-success">Current</span></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
